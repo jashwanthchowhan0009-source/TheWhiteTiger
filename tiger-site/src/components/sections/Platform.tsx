@@ -1,21 +1,13 @@
 import { useEffect, useRef, useState } from 'react';
-
-const I = {
-  eye: <svg viewBox="0 0 24 24"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z" /><circle cx="12" cy="12" r="3" className="fill-a" /></svg>,
-  spark: <svg viewBox="0 0 24 24"><path d="M12 3v4M12 17v4M3 12h4M17 12h4M6 6l2.5 2.5M15.5 15.5 18 18M18 6l-2.5 2.5M8.5 15.5 6 18" /></svg>,
-  chart: <svg viewBox="0 0 24 24"><path d="M3 3v18h18" /><path d="M7 15l4-5 3 3 5-7" className="draw" /></svg>,
-  bolt: <svg viewBox="0 0 24 24"><path d="M13 2 4 14h7l-1 8 9-12h-7z" /></svg>,
-  grid: <svg viewBox="0 0 24 24"><rect x="3" y="3" width="7" height="7" rx="1.5" /><rect x="14" y="3" width="7" height="7" rx="1.5" className="fill-a" /><rect x="3" y="14" width="7" height="7" rx="1.5" /><rect x="14" y="14" width="7" height="7" rx="1.5" /></svg>,
-  shield: <svg viewBox="0 0 24 24"><path d="M12 3l8 3v6c0 5-3.5 8-8 9-4.5-1-8-4-8-9V6z" /><path d="M9 12l2 2 4-4" className="draw" /></svg>,
-};
+import { Doodle } from '../illus/Doodle';
 
 const CAPS = [
-  { t: 'AI visibility audit', s: 'See exactly how ChatGPT, Gemini, Perplexity & co. describe you — prompt by prompt.', icon: I.eye },
-  { t: 'Answer-ready content', s: 'Playbooks for the structure, facts and citations the models reward, page by page.', icon: I.spark },
-  { t: 'Share of voice', s: 'Benchmark your mentions and rank against every competitor, on every engine.', icon: I.chart },
-  { t: 'Change alerts', s: 'WhatsApp & email the moment an answer about you — or a rival — shifts.', icon: I.bolt },
-  { t: 'Dashboard + API', s: 'One clean surface for your team, and clean data for your BI and CRM.', icon: I.grid },
-  { t: 'Sourced & verifiable', s: 'Every score links to the exact prompt, answer and source behind it.', icon: I.shield },
+  { t: 'AI visibility audit', s: 'See exactly how ChatGPT, Gemini, Perplexity & co. describe you — prompt by prompt.', icon: 'search' },
+  { t: 'Answer-ready content', s: 'Playbooks for the structure, facts and citations the models reward, page by page.', icon: 'pencil' },
+  { t: 'Share of voice', s: 'Benchmark your mentions and rank against every competitor, on every engine.', icon: 'chart' },
+  { t: 'Change alerts', s: 'WhatsApp & email the moment an answer about you — or a rival — shifts.', icon: 'megaphone' },
+  { t: 'Dashboard + API', s: 'One clean surface for your team, and clean data for your BI and CRM.', icon: 'bot' },
+  { t: 'Sourced & verifiable', s: 'Every score links to the exact prompt, answer and source behind it.', icon: 'target' },
 ];
 
 /* illustrative dashboard data */
@@ -49,7 +41,7 @@ export function Platform() {
         <div className="grid-3">
           {CAPS.map((c) => (
             <div className="card reveal" key={c.t}>
-              <span className="ic">{c.icon}</span>
+              <Doodle name={c.icon} seed={c.t.length} className="ic" />
               <h3>{c.t}</h3>
               <p>{c.s}</p>
             </div>

@@ -9,6 +9,7 @@ import { Pricing } from './components/sections/Pricing';
 import { Faq } from './components/sections/Faq';
 import { Contact } from './components/sections/Contact';
 import { Logo } from './components/illus/Logo';
+import { boilDefs, mountSky } from './doodles';
 
 export default function App() {
   const [loaded, setLoaded] = useState(false);
@@ -16,6 +17,10 @@ export default function App() {
   useEffect(() => {
     const reduce = window.matchMedia('(prefers-reduced-motion: reduce)').matches;
     const t = window.setTimeout(() => setLoaded(true), reduce ? 100 : 900);
+    const defs = document.createElement('div');
+    defs.innerHTML = boilDefs(reduce);
+    document.body.prepend(defs);
+    const unsky = mountSky(reduce);
 
     // smooth scroll
     let lenis: Lenis | undefined; let raf = 0;
@@ -106,7 +111,7 @@ export default function App() {
     return () => {
       clearTimeout(t); cancelAnimationFrame(raf); lenis?.destroy();
       window.removeEventListener('scroll', onScroll); window.removeEventListener('resize', onScroll);
-      io.disconnect(); spy.disconnect(); offs.forEach((f) => f());
+      io.disconnect(); spy.disconnect(); offs.forEach((f) => f()); unsky(); defs.remove();
     };
   }, []);
 

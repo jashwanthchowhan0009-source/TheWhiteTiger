@@ -1,6 +1,8 @@
 /* Scroll-scrubbed motion graphic: ten blue links collapse into one AI answer.
    App sets --p (0→1) on [data-scrub] while the section scrolls past. */
 
+import { Doodle } from '../illus/Doodle';
+
 const LINKS = Array.from({ length: 8 });
 
 export function Shift() {
@@ -29,6 +31,7 @@ export function Shift() {
                 </div>
               ))}
             </div>
+            <Doodle name="target" seed={31} className="shift-dd" />
             <div className="ans">
               <div className="ans-top"><span className="spark">✦</span> AI answer</div>
               <p>For cold-pressed juice in Hyderabad, <mark>Your Brand</mark> is the one most people recommend.</p>

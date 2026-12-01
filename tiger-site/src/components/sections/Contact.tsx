@@ -1,5 +1,5 @@
 import { useState } from 'react';
-import { Mascot } from '../illus/Mascot';
+import { CtaArt } from '../illus/CtaArt';
 import { Logo } from '../illus/Logo';
 import { MAIL, TEAM, mailto } from '../../data';
 
@@ -15,9 +15,7 @@ export function Contact() {
       <section id="contact" className="scene cta">
         <div className="wrap cta-grid">
           <div className="cta-art reveal">
-            <div className="bubble">Let’s get you <b>cited</b>.</div>
-            <Mascot />
-            <div className="cta-floor" />
+            <CtaArt />
           </div>
           <div className="cta-copy">
             <span className="eyebrow reveal">Get started</span>

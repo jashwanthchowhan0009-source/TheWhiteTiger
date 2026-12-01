@@ -1,9 +1,10 @@
 import { useEffect, useState } from 'react';
+import { Doodle } from '../illus/Doodle';
 
 const STEPS = [
-  { n: '01', t: 'Audit', s: 'We ask every major AI engine the questions your buyers ask — and capture who gets named, quoted and linked.' },
-  { n: '02', t: 'Optimize', s: 'We fix the facts, structure, schema and third-party sources the models read, so the next answer includes you.' },
-  { n: '03', t: 'Track', s: 'Daily runs score your share of voice against competitors, with alerts the moment an answer about you changes.' },
+  { n: '01', d: 'search', t: 'Audit', s: 'We ask every major AI engine the questions your buyers ask — and capture who gets named, quoted and linked.' },
+  { n: '02', d: 'pencil', t: 'Optimize', s: 'We fix the facts, structure, schema and third-party sources the models read, so the next answer includes you.' },
+  { n: '03', d: 'chart', t: 'Track', s: 'Daily runs score your share of voice against competitors, with alerts the moment an answer about you changes.' },
 ];
 const DUR = 6000;
 
@@ -90,7 +91,7 @@ export function How() {
           <div className="how-tabs" role="tablist">
             {STEPS.map((s, k) => (
               <button key={s.t} role="tab" aria-selected={k === i} className={`how-tab${k === i ? ' on' : ''}`} onClick={() => setI(k)}>
-                <span className="n">{s.n}</span>
+                <span className="n"><Doodle name={s.d} seed={k + 5} className="how-dd" /><small>{s.n}</small></span>
                 <span className="tt"><b>{s.t}</b><small>{s.s}</small></span>
                 <span className="prog"><i key={`${i}-${paused}`} style={{ animationDuration: `${DUR}ms`, animationPlayState: paused ? 'paused' : 'running' }} /></span>
               </button>

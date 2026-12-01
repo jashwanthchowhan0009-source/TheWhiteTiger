@@ -1,4 +1,5 @@
 import { HeroScene } from '../illus/HeroScene';
+import { Doodle } from '../illus/Doodle';
 import { ENGINES } from '../../data';
 
 const WORDS = ['named', 'quoted', 'recommended', 'cited'];
@@ -17,6 +18,7 @@ export function Hero() {
               Get your brand
               <span className="rotator" aria-label="named, quoted, recommended, cited">
                 {WORDS.map((w, k) => <em key={w} style={{ animationDelay: `${k * 2.4}s` }}>{w}</em>)}
+                <svg className="underline" viewBox="0 0 320 24" aria-hidden="true"><path d="M4 16C70 4 140 22 210 10C250 4 290 12 316 8" pathLength={100} /></svg>
               </span>
               by AI.
             </h1>
@@ -35,6 +37,12 @@ export function Hero() {
             </div>
           </div>
           <div className="reveal hero-art">
+            <div className="hint" aria-hidden="true">
+              <span>tap an engine</span>
+              <svg viewBox="0 0 90 60"><path d="M6 8C30 4 58 14 66 44" pathLength={100} /><path d="M54 38L66 46L74 32" pathLength={100} /></svg>
+            </div>
+            <Doodle name="spark" seed={9} className="hero-dd d1" />
+            <Doodle name="star" seed={10} className="hero-dd d2" />
             <HeroScene />
           </div>
         </div>
