@@ -107,6 +107,23 @@ export const FAQS = [
 ];
 
 export const TEAM = [
-  { n: 'P. Jashwanth Chowhan', i: 'JC', r: 'Founder & CEO · product, engineering & AI platform' },
-  { n: 'P. Neethu Chowhan', i: 'NC', r: 'Co-founder · business development & go-to-market' },
+  {
+    n: 'P. Jashwanth Chowhan', i: 'JC', img: '/team-jashwanth.jpg',
+    r: 'Founder & CEO · Product & AI platform',
+    edu: 'B.Tech CSE · IIIT Kottayam',
+    bio: 'Architected SherrByte end to end — FastAPI, Supabase Postgres + pgvector, Redis streams and a Gemini → Groq LLM cascade — and ships interactive websites, motion content and brand systems for clients.',
+    tags: ['Full-stack', 'AI systems', 'Product design'],
+  },
+  {
+    n: 'Haseeb Mohammad', i: 'HM', img: '',
+    r: 'Co-founder · AI engineering',
+    edu: 'B.Tech CSE · IIIT Kottayam (2026)',
+    bio: 'AI engineer specialising in LLM agents and RAG with LangGraph, LangChain and MCP. Built a vision-first PDF-to-XML ingestion pipeline with Gemini and Pydantic structured outputs as an AI Engineering Intern at Ondevice IT Solutions.',
+    tags: ['LLM agents', 'RAG', 'Structured outputs'],
+  },
+];
+
+export const CLIENTS = [
+  { n: 'The Founder Mafia', u: 'https://thefoundermafia.com', d: 'thefoundermafia.com' },
+  { n: 'SGW Prominance', u: 'https://www.sgwprominance.com', d: 'sgwprominance.com' },
 ];

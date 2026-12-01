@@ -1,7 +1,8 @@
 import { useState } from 'react';
 import { CtaArt } from '../illus/CtaArt';
 import { Logo } from '../illus/Logo';
-import { MAIL, TEAM, mailto } from '../../data';
+import { MAIL, TEAM, CLIENTS, mailto } from '../../data';
+import { Doodle } from '../illus/Doodle';
 
 export function Contact() {
   const [f, setF] = useState({ name: '', site: '', need: 'Free AI audit' });
@@ -37,19 +38,49 @@ export function Contact() {
         </div>
       </section>
 
-      <section className="scene tight tinted">
+      <section id="about" className="scene tinted">
         <div className="wrap">
-          <div className="s-head reveal">
-            <span className="eyebrow">The team</span>
-            <h2>Built in India by <em>SBBS</em>.</h2>
-            <p className="sec-lead">Incubated at AIC–IIIT Kottayam · supported by RTIH Anantapur.</p>
-          </div>
-          <div className="team">
-            {TEAM.map((m) => (
-              <div className="member reveal" key={m.n}>
-                <div className="av">{m.i}</div>
-                <div><div className="m-n">{m.n}</div><div className="m-r">{m.r}</div></div>
+          <div className="about-grid">
+            <div className="s-head reveal">
+              <span className="eyebrow">About us</span>
+              <h2>Small team. <em>Best at what we do.</em></h2>
+              <p className="sec-lead">
+                SherrByte GEO is built by SherrByte Pvt. Ltd. — engineers who build AI systems for a living, not a
+                marketing agency that discovered ChatGPT last year. We write the code that queries the engines,
+                scores the answers and ships the fixes, so every rupee you spend is backed by people who understand
+                how these models actually read the web.
+              </p>
+              <div className="co-card">
+                <img src="/logo.png" alt="SherrByte Pvt. Ltd. logo" />
+                <div>
+                  <b>SherrByte Pvt. Ltd.</b>
+                  <span>AI & data intelligence · Anantapur, India</span>
+                  <span>Supported by RTIH Anantapur</span>
+                </div>
               </div>
+            </div>
+            <div className="team">
+              {TEAM.map((m, k) => (
+                <article className="member reveal" key={m.n}>
+                  <div className="m-top">
+                    {m.img
+                      ? <img className="m-photo" src={m.img} alt={m.n} loading="lazy" />
+                      : <div className="m-photo av">{m.i}</div>}
+                    <Doodle name={k ? 'bot' : 'rocket'} seed={k + 41} className="m-dd" />
+                  </div>
+                  <div className="m-n">{m.n}</div>
+                  <div className="m-r">{m.r}</div>
+                  <div className="m-edu">{m.edu}</div>
+                  <p className="m-bio">{m.bio}</p>
+                  <div className="m-tags">{m.tags.map((t) => <span key={t}>{t}</span>)}</div>
+                </article>
+              ))}
+            </div>
+          </div>
+          <div className="clients reveal">
+            <span>Sites we’ve built</span>
+            {CLIENTS.map((c) => (
+              <a key={c.d} href={c.u} target="_blank" rel="noopener">{c.n} <small>{c.d} ↗</small></a>
             ))}
           </div>
         </div>
@@ -59,7 +90,7 @@ export function Contact() {
         <div className="wrap">
           <div className="foot-grid">
             <div className="foot-brand">
-              <a href="#top" className="brand"><Logo /><span>SherrByte</span><span className="sb">GEO</span></a>
+              <a href="#top" className="brand"><Logo size={44} /><span>SherrByte</span><span className="sb">GEO</span></a>
               <p>Generative Engine Optimization as SaaS — making brands the answer AI gives.</p>
               <div className="foot-legal"><b>SherrByte Pvt. Ltd.</b><br />a <span className="tw">thewhitetiger</span> company</div>
             </div>
@@ -69,7 +100,7 @@ export function Contact() {
             </div>
             <div className="foot-col">
               <h5>Company</h5>
-              <a href="#contact">Contact</a><a href={mailto('Careers at SherrByte')}>Careers</a><a href={mailto('Partner with SBBS')}>Partners</a>
+              <a href="#about">About us</a><a href="#contact">Contact</a><a href={mailto('Careers at SherrByte')}>Careers</a><a href={mailto('Partner with SBBS')}>Partners</a>
             </div>
             <div className="foot-col">
               <h5>Get started</h5>

@@ -141,7 +141,7 @@ export function mountSky(still: boolean) {
   els.forEach((el, i) => { actors[i].el = el; });
 
   const place = (a: A, x: number, y: number, rot = 0) => { a.tx = x; a.ty = y; a.rot = rot; };
-  const clear = Array.from(document.querySelectorAll<HTMLElement>('.hero-copy, .hs, .shift-sticky .wrap, .s-head, .how-tabs, .faq, .mk, .team, .cta-copy, .form, .finder, .pricing, .p-ctl, .dash-head'));
+  const clear = Array.from(document.querySelectorAll<HTMLElement>('.hero-copy, .hs, .shift-sticky .wrap, .s-head, .how-tabs, .faq, .mk, .team, .about-grid, .clients, .cta-copy, .form, .finder, .pricing, .p-ctl, .dash-head'));
 
   const settle = () => {
     const n = actors.length;

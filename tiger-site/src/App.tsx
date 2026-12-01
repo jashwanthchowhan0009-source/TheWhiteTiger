@@ -81,7 +81,7 @@ export default function App() {
         links.forEach((a) => a.classList.toggle('active', a.getAttribute('href') === `#${e.target.id}`));
       });
     }, { rootMargin: '-45% 0px -50% 0px' });
-    ['top', 'how', 'platform', 'pricing', 'faq', 'contact'].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
+    ['top', 'how', 'platform', 'pricing', 'faq', 'contact', 'about'].forEach((id) => { const s = document.getElementById(id); if (s) spy.observe(s); });
     const shiftEl = document.querySelector('.shift'); if (shiftEl) spy.observe(shiftEl);
 
     // pointer spotlight + magnetic buttons (desktop)
@@ -118,7 +118,7 @@ export default function App() {
   return (
     <>
       <div className={`loader${loaded ? ' done' : ''}`} aria-hidden={loaded}>
-        <div className="loader-in"><Logo size={54} /><b>SherrByte</b><div className="bar"><i /></div></div>
+        <div className="loader-in"><Logo size={88} /><b>SherrByte</b><div className="bar"><i /></div></div>
       </div>
       <div id="progress" aria-hidden="true" />
       <Nav />
