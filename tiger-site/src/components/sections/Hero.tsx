@@ -1,50 +1,48 @@
-const ENGINES = ['ChatGPT', 'Claude', 'Gemini', 'Perplexity', 'Copilot', 'Grok', 'Meta AI'];
+import { HeroScene } from '../illus/HeroScene';
+import { ENGINES } from '../../data';
+
+const WORDS = ['named', 'quoted', 'recommended', 'cited'];
 
 export function Hero() {
   return (
     <>
       <section id="top" className="hero">
         <div className="hero-dots" aria-hidden="true" />
-        <div className="hero-spot" aria-hidden="true" />
-        <div className="hero-glow" aria-hidden="true" />
+        <div className="blob b1" aria-hidden="true" />
+        <div className="blob b2" aria-hidden="true" />
         <div className="wrap hero-grid">
           <div className="hero-copy">
-            <span className="hero-pill reveal">SherrByte&nbsp;Pvt.&nbsp;Ltd. · <b>SBBS</b></span>
-            <h1 className="reveal">Be the answer <em>AI</em> gives.</h1>
+            <span className="hero-pill reveal"><i className="pulse" /> Generative Engine Optimization · India</span>
+            <h1 className="reveal">
+              Get your brand
+              <span className="rotator" aria-label="named, quoted, recommended, cited">
+                {WORDS.map((w, k) => <em key={w} style={{ animationDelay: `${k * 2.4}s` }}>{w}</em>)}
+              </span>
+              by AI.
+            </h1>
             <p className="lead reveal">
-              SherrByte helps your brand show up — and win — inside ChatGPT, Claude, Gemini and
-              Perplexity. Generative Engine Optimization, delivered as a SaaS platform.
+              Buyers now ask ChatGPT, Gemini and Perplexity before they ever Google. SherrByte tracks
+              what those engines say about you — and fixes it until they recommend you.
             </p>
             <div className="hero-actions reveal">
-              <a href="#pricing" className="btn primary">Start free <span className="arr">→</span></a>
-              <a href="#contact" className="btn ghost">Book a demo</a>
+              <a href="#pricing" className="btn primary">Get a free AI audit <span className="arr">→</span></a>
+              <a href="#how" className="btn ghost">See how it works</a>
             </div>
             <div className="hero-proof reveal">
-              <span><b>GEO</b> AI search visibility</span>
-              <span><b>SBBS</b> business solutions</span>
-              <span><b>SaaS</b> dashboard + API</span>
+              <span><b>7</b>AI engines tracked</span>
+              <span><b>₹2,999</b>plans from / month</span>
+              <span><b>₹0</b>to get your first audit</span>
             </div>
           </div>
-
-          <div className="demo reveal" aria-hidden="true">
-            <div className="demo-card">
-              <div className="demo-top"><i /><i /><i /><span className="u">AI answer</span></div>
-              <div className="demo-body">
-                <span className="demo-q">Best GEO platform for brands?</span>
-                <div className="demo-a" id="demo-answer"></div>
-                <div className="demo-src">
-                  Sources
-                  <b className="me">sherrbyte.com</b><b>g2.com</b><b>techcrunch</b>
-                </div>
-              </div>
-            </div>
+          <div className="reveal hero-art">
+            <HeroScene />
           </div>
         </div>
       </section>
 
       <div className="marquee" aria-hidden="true">
         <div className="marquee-in">
-          {[0, 1].map((k) => ENGINES.map((e) => <span key={`${k}-${e}`}>{e}</span>))}
+          {[0, 1, 2].map((k) => ENGINES.map((e) => <span key={`${k}-${e}`}>{e}</span>))}
         </div>
       </div>
     </>

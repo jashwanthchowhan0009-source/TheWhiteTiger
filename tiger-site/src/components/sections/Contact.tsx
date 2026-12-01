@@ -1,45 +1,56 @@
-const MAIL = 'mailto:thewhitetigerdotin@gmail.com';
-
-const TEAM = [
-  { n: 'P. Jashwanth Chowhan', i: 'JC', r: 'Product, engineering & AI platform' },
-  { n: 'P. Neethu Chowhan', i: 'NC', r: 'Business development & go-to-market' },
-];
-
-const WAYS = ['Book a demo', 'Talk to sales', 'Managed GEO', 'Partner with SBBS', 'Careers'];
+import { useState } from 'react';
+import { Mascot } from '../illus/Mascot';
+import { Logo } from '../illus/Logo';
+import { MAIL, TEAM, mailto } from '../../data';
 
 export function Contact() {
+  const [f, setF] = useState({ name: '', site: '', need: 'Free AI audit' });
+  const send = (e: React.FormEvent) => {
+    e.preventDefault();
+    window.location.href = mailto(`SherrByte — ${f.need}`, `Name: ${f.name}\nWebsite / brand: ${f.site}\nInterested in: ${f.need}\n\nPhone: `);
+  };
+
   return (
     <>
-      <section id="contact" className="scene tinted cta" style={{ scrollMarginTop: 80 }}>
-        <div className="wrap">
-          <span className="eyebrow reveal" style={{ justifyContent: 'center' }}>Get started</span>
-          <h2 className="reveal">Own the answer AI gives about <em>you</em>.</h2>
-          <p className="lead reveal">
-            Start a free audit in minutes, or book a demo and we’ll show you SherrByte on your own
-            brand and competitors.
-          </p>
-          <div className="hero-actions reveal" style={{ marginTop: 36 }}>
-            <a href="#pricing" className="btn primary">Start free <span className="arr">→</span></a>
-            <a href={MAIL} className="btn ghost">Book a demo</a>
+      <section id="contact" className="scene cta">
+        <div className="wrap cta-grid">
+          <div className="cta-art reveal">
+            <div className="bubble">Let’s get you <b>cited</b>.</div>
+            <Mascot />
+            <div className="cta-floor" />
           </div>
-          <div className="ways reveal">
-            {WAYS.map((w) => <a href={MAIL} className="way" key={w}>{w}</a>)}
+          <div className="cta-copy">
+            <span className="eyebrow reveal">Get started</span>
+            <h2 className="reveal">Find out what AI says about <em>you</em> — free.</h2>
+            <p className="lead reveal">Share your brand. Within 48 hours you get a visibility score across ChatGPT, Gemini and Perplexity, plus the three fixes that matter most.</p>
+            <form className="form reveal" onSubmit={send}>
+              <input required placeholder="Your name" value={f.name} onChange={(e) => setF({ ...f, name: e.target.value })} />
+              <input required placeholder="Website or brand name" value={f.site} onChange={(e) => setF({ ...f, site: e.target.value })} />
+              <select value={f.need} onChange={(e) => setF({ ...f, need: e.target.value })} aria-label="What do you need">
+                <option>Free AI audit</option>
+                <option>Platform plan</option>
+                <option>Managed GEO (SBBS)</option>
+                <option>Enterprise / agency</option>
+              </select>
+              <button className="btn primary" type="submit">Request audit <span className="arr">→</span></button>
+            </form>
+            <p className="form-alt reveal">Or email <a href={`mailto:${MAIL}`}>{MAIL}</a></p>
           </div>
         </div>
       </section>
 
-      <section className="scene tight">
+      <section className="scene tight tinted">
         <div className="wrap">
           <div className="s-head reveal">
             <span className="eyebrow">The team</span>
-            <h2 style={{ marginTop: 18 }}>Built by SBBS, incubated at <em>RTIH Anantapur</em>.</h2>
+            <h2>Built in India by <em>SBBS</em>.</h2>
+            <p className="sec-lead">Incubated at AIC–IIIT Kottayam · supported by RTIH Anantapur.</p>
           </div>
           <div className="team">
             {TEAM.map((m) => (
               <div className="member reveal" key={m.n}>
                 <div className="av">{m.i}</div>
-                <div className="m-n">{m.n}</div>
-                <div className="m-r">{m.r}</div>
+                <div><div className="m-n">{m.n}</div><div className="m-r">{m.r}</div></div>
               </div>
             ))}
           </div>
@@ -50,24 +61,21 @@ export function Contact() {
         <div className="wrap">
           <div className="foot-grid">
             <div className="foot-brand">
-              <a href="#top" className="brand">SherrByte<span className="sb">SBBS</span></a>
+              <a href="#top" className="brand"><Logo /><span>SherrByte</span><span className="sb">GEO</span></a>
               <p>Generative Engine Optimization as SaaS — making brands the answer AI gives.</p>
-              <div className="foot-legal">
-                <b>SherrByte Pvt. Ltd.</b><br />
-                a <span className="tw">thewhitetiger</span> company
-              </div>
+              <div className="foot-legal"><b>SherrByte Pvt. Ltd.</b><br />a <span className="tw">thewhitetiger</span> company</div>
             </div>
             <div className="foot-col">
               <h5>Platform</h5>
-              <a href="#geo">GEO</a><a href="#how">How it works</a><a href="#pricing">Pricing</a>
+              <a href="#how">How it works</a><a href="#platform">Features</a><a href="#pricing">Pricing</a>
             </div>
             <div className="foot-col">
               <h5>Company</h5>
-              <a href="#sbbs">SBBS</a><a href="#contact">Contact</a><a href={MAIL}>Careers</a>
+              <a href="#contact">Contact</a><a href={mailto('Careers at SherrByte')}>Careers</a><a href={mailto('Partner with SBBS')}>Partners</a>
             </div>
             <div className="foot-col">
               <h5>Get started</h5>
-              <a href="#pricing">Start free</a><a href={MAIL}>Book a demo</a><a href={MAIL}>Managed GEO</a>
+              <a href="#contact">Free audit</a><a href={mailto('SherrByte — Book a demo')}>Book a demo</a><a href="#faq">FAQ</a>
             </div>
           </div>
           <div className="foot-note">
